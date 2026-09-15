@@ -14,12 +14,14 @@ const visitorOptions = [
 ]
 
 const googleClientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? '741527957567-mkicfjd40tdfthdvm88q3j0v8p44794p.apps.googleusercontent.com'
-const googleRedirectUri = process.env.NEXT_PUBLIC_GOOGLE_REDIRECT_URI ?? 'https://your-domain.vercel.app/api/auth/google/callback'
+const configuredGoogleRedirectUri = process.env.NEXT_PUBLIC_GOOGLE_REDIRECT_URI
 
 const buildGoogleAuthUrl = () => {
+  if (!googleClientId) return null
+
   const params = new URLSearchParams({
     client_id: googleClientId,
-    redirect_uri: googleRedirectUri,
+    redirect_uri: configuredGoogleRedirectUri || `${window.location.origin}/api/auth/google/callback`,
     response_type: 'code',
     scope: 'openid email profile',
     access_type: 'offline',
@@ -226,7 +228,7 @@ export default function Page() {
     if (!authenticated) return
 
     const handleScroll = () => {
-      const navbar = document.querySelector('.navbar')
+      const navbar = document.querySelector<HTMLElement>('.navbar')
       const button = document.getElementById('backToTop')
       if (navbar) {
         const isScrolled = window.scrollY > 80
@@ -952,7 +954,8 @@ function AuthScreen({ mode, setMode, forgotPhase, setForgotPhase, form, setForm,
                 type="button"
                 className="btn btn-secondary full-width auth-google-button"
                 onClick={() => {
-                  window.location.href = buildGoogleAuthUrl()
+                  const authUrl = buildGoogleAuthUrl()
+                  if (authUrl) window.location.href = authUrl
                 }}
               >
                 Continue with Google
@@ -964,7 +967,8 @@ function AuthScreen({ mode, setMode, forgotPhase, setForgotPhase, form, setForm,
                 type="button"
                 className="btn btn-secondary full-width auth-google-button"
                 onClick={() => {
-                  window.location.href = buildGoogleAuthUrl()
+                  const authUrl = buildGoogleAuthUrl()
+                  if (authUrl) window.location.href = authUrl
                 }}
               >
                 Continue with Google
