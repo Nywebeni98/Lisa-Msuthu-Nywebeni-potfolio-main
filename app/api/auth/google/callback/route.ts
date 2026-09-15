@@ -3,7 +3,7 @@ import crypto from 'node:crypto'
 import { cookies } from 'next/headers'
 import { getDb } from '@/lib/mysql'
 
-const googleClientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? '741527957567-mkicfjd40tdfthdvm88q3j0v8p44794p.apps.googleusercontent.com'
+const googleClientId = process.env.GOOGLE_CLIENT_ID ?? process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? '741527957567-mkicfjd40tdfthdvm88q3j0v8p44794p.apps.googleusercontent.com'
 
 function redirectToHome(request: Request, error?: string) {
   const url = new URL('/', request.url)
@@ -23,7 +23,7 @@ export async function GET(request: Request) {
   }
 
   try {
-    const redirectUri = process.env.NEXT_PUBLIC_GOOGLE_REDIRECT_URI || `${url.origin}/api/auth/google/callback`
+    const redirectUri = process.env.GOOGLE_CALLBACK_URL || process.env.NEXT_PUBLIC_GOOGLE_REDIRECT_URI || `${url.origin}/api/auth/google/callback`
     const tokenResponse = await fetch('https://oauth2.googleapis.com/token', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
