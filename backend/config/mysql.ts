@@ -10,20 +10,23 @@ let pool: mysql.Pool | undefined
  */
 export function getMySqlPool() {
   const { MYSQL_HOST, MYSQL_DATABASE, MYSQL_USER, MYSQL_PASSWORD } = process.env
+  const databaseUrl = process.env.DATABASE_URL
 
-  if (!MYSQL_HOST || !MYSQL_DATABASE || !MYSQL_USER) {
+  if (!databaseUrl && (!MYSQL_HOST || !MYSQL_DATABASE || !MYSQL_USER)) {
     throw new Error('MySQL environment variables are not configured.')
   }
 
-  pool ??= mysql.createPool({
-    host: MYSQL_HOST,
-    port: Number(process.env.MYSQL_PORT || 3306),
-    database: MYSQL_DATABASE,
-    user: MYSQL_USER,
-    password: MYSQL_PASSWORD,
-    ssl: process.env.MYSQL_SSL === 'true' ? {} : undefined,
-    connectionLimit: 5,
-  })
+  pool ??= databaseUrl
+    ? mysql.createPool(databaseUrl)
+    : mysql.createPool({
+        host: MYSQL_HOST,
+        port: Number(process.env.MYSQL_PORT || 3306),
+        database: MYSQL_DATABASE,
+        user: MYSQL_USER,
+        password: MYSQL_PASSWORD,
+        ssl: process.env.MYSQL_SSL === 'true' ? {} : undefined,
+        connectionLimit: 5,
+      })
 
   return pool
 }

@@ -203,6 +203,12 @@ export default function Page() {
       setThemeMode(savedTheme)
     }
 
+    const authError = new URLSearchParams(window.location.search).get('authError')
+    if (authError) {
+      setMessage(authError)
+      window.history.replaceState({}, '', window.location.pathname)
+    }
+
     fetchSession()
   }, [])
 
