@@ -182,7 +182,7 @@ export default function Page() {
 
   async function fetchSession() {
     try {
-      const response = await fetch('/api/auth/session')
+      const response = await fetch('/api/auth/session', { cache: 'no-store' })
       const data = await response.json()
       if (data.user) {
         setUser(data.user)
