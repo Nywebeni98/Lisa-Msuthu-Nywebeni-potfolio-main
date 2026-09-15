@@ -23,7 +23,7 @@ export async function GET(request: Request) {
   }
 
   try {
-    const redirectUri = process.env.GOOGLE_CALLBACK_URL || process.env.NEXT_PUBLIC_GOOGLE_REDIRECT_URI || `${url.origin}/api/auth/google/callback`
+    const redirectUri = `${url.origin}/api/auth/google/callback`
     const tokenResponse = await fetch('https://oauth2.googleapis.com/token', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },

@@ -14,14 +14,13 @@ const visitorOptions = [
 ]
 
 const googleClientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? '741527957567-mkicfjd40tdfthdvm88q3j0v8p44794p.apps.googleusercontent.com'
-const configuredGoogleRedirectUri = process.env.NEXT_PUBLIC_GOOGLE_REDIRECT_URI
 
 const buildGoogleAuthUrl = () => {
   if (!googleClientId) return null
 
   const params = new URLSearchParams({
     client_id: googleClientId,
-    redirect_uri: configuredGoogleRedirectUri || `${window.location.origin}/api/auth/google/callback`,
+    redirect_uri: `${window.location.origin}/api/auth/google/callback`,
     response_type: 'code',
     scope: 'openid email profile',
     access_type: 'offline',
